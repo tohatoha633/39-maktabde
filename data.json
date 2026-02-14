@@ -1,0 +1,72 @@
+{
+  "directors": [
+    { "username": "login", "password": "parol", "school": "Test Maktab" },
+    { "username": "abbos", "password": "abbos01", "school": "39-maktab" }
+  ],
+  "teachers": [
+    {
+  
+    }
+  ],
+  "students": [
+    {
+    
+    }
+  ],
+  "classes": [
+    { "id": 3001, "name": "9-A", "school": "Test Maktab" },
+    { "id": 4001, "name": "1-A", "school": "39-maktab" },
+    { "id": 4002, "name": "1-B", "school": "39-maktab" },
+    { "id": 4003, "name": "1-E", "school": "39-maktab" },
+    { "id": 4004, "name": "1-D", "school": "39-maktab" },
+    { "id": 4005, "name": "2-A", "school": "39-maktab" },
+    { "id": 4006, "name": "2-B", "school": "39-maktab" },
+    { "id": 4007, "name": "2-E", "school": "39-maktab" },
+    { "id": 4008, "name": "2-D", "school": "39-maktab" },
+    { "id": 4009, "name": "3-A", "school": "39-maktab" },
+    { "id": 4010, "name": "3-B", "school": "39-maktab" },
+    { "id": 4011, "name": "3-E", "school": "39-maktab" },
+    { "id": 4012, "name": "3-D", "school": "39-maktab" },
+    { "id": 4013, "name": "4-A", "school": "39-maktab" },
+    { "id": 4014, "name": "4-B", "school": "39-maktab" },
+    { "id": 4015, "name": "4-E", "school": "39-maktab" },
+    { "id": 4016, "name": "4-D", "school": "39-maktab" },
+    { "id": 4017, "name": "5-A", "school": "39-maktab" },
+    { "id": 4018, "name": "5-B", "school": "39-maktab" },
+    { "id": 4019, "name": "5-E", "school": "39-maktab" },
+    { "id": 4020, "name": "5-D", "school": "39-maktab" },
+    { "id": 4021, "name": "6-A", "school": "39-maktab" },
+    { "id": 4022, "name": "6-B", "school": "39-maktab" },
+    { "id": 4023, "name": "6-E", "school": "39-maktab" },
+    { "id": 4024, "name": "6-D", "school": "39-maktab" },
+    { "id": 4025, "name": "7-A", "school": "39-maktab" },
+    { "id": 4026, "name": "7-B", "school": "39-maktab" },
+    { "id": 4027, "name": "7-E", "school": "39-maktab" },
+    { "id": 4028, "name": "7-D", "school": "39-maktab" },
+    { "id": 4029, "name": "8-A", "school": "39-maktab" },
+    { "id": 4030, "name": "8-B", "school": "39-maktab" },
+    { "id": 4031, "name": "8-E", "school": "39-maktab" },
+    { "id": 4032, "name": "8-D", "school": "39-maktab" },
+    { "id": 4033, "name": "9-A", "school": "39-maktab" },
+    { "id": 4034, "name": "9-B", "school": "39-maktab" },
+    { "id": 4035, "name": "9-E", "school": "39-maktab" },
+    { "id": 4036, "name": "9-D", "school": "39-maktab" },
+    { "id": 4037, "name": "10-A", "school": "39-maktab" },
+    { "id": 4038, "name": "10-B", "school": "39-maktab" },
+    { "id": 4039, "name": "10-E", "school": "39-maktab" },
+    { "id": 4040, "name": "10-D", "school": "39-maktab" },
+    { "id": 4041, "name": "11-A", "school": "39-maktab" },
+    { "id": 4042, "name": "11-B", "school": "39-maktab" },
+    { "id": 4043, "name": "11-E", "school": "39-maktab" },
+    { "id": 4044, "name": "11-D", "school": "39-maktab" }
+  ],
+  "classTeachers": {
+    "3001": [ { "id": 1001, "name": "Ali", "surname": "Veli", "father": "Otabek", "subject": "Matematika" } ]
+  },
+  "classStudents": {
+    "3001": [2001]
+  },
+  "studentCoins": {
+    "2001": 5
+  }
+}

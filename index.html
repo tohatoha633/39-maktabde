@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>toha_coins</title>
+</head>
+
+<body>
+    <!-- LOGIN OYNASI -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1 class="login-title">toha_coins</h1>
+                <p class="login-subtitle">Tizimga kirish</p>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Login:</label>
+                        <input type="text" id="username" placeholder="Login kiritish" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Parol:</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Parol kiritish" required>
+                            <button type="button" class="toggle-password"
+                                onclick="togglePasswordVisibility()">👁️</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Kirish</button>
+                </form>
+
+                <p id="loginError" class="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIREKTOR PANELI -->
+    <div id="directorPanel" class="screen">
+        <div class="sidebar">
+            <h2 class="sidebar-title">Direktor Paneli</h2>
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="showDashboard()">Bosh sahifa</button>
+                <button class="nav-btn" onclick="showTeachers()">O'qituvchilar</button>
+                <button class="nav-btn" onclick="showStudents()">O'quvchilar</button>
+                <button class="nav-btn" onclick="showClasses()">Sinflar</button>
+                <button class="nav-btn" onclick="logout()">Chiqish</button>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <h2>Xush kelibsiz, Direktor!</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>O'qituvchilar</h3>
+                        <p id="teacherCount" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>O'quvchilar</h3>
+                        <p id="studentCount" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Sinflar</h3>
+                        <p id="classCount" class="stat-number">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O'qituvchilar -->
+            <div id="teachers" class="content-section">
+                <div class="section-header">
+                    <h2>O'qituvchilar Ro'yxati</h2>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="teacherSearchInput" oninput="updateTeachersTable()" placeholder="Qidirish (Ism, Familiya)..." style="padding: 8px 12px; border-radius: 10px; border: 1px solid #ddd;">
+                        <select id="teacherSubjectFilter" onchange="updateTeachersTable()" style="padding: 8px 12px; border-radius: 10px; border: 1px solid #ddd; cursor: pointer;">
+                            <option value="">Barcha fanlar</option>
+                        </select>
+                        <button class="btn btn-success" onclick="toggleAddTeacherForm()">+ O'qituvchi qo'shish</button>
+                    </div>
+                </div>
+
+                <div id="addTeacherForm" class="form-container hidden">
+                    <h3>Yangi O'qituvchi Qo'shish</h3>
+                    <form id="teacherForm">
+                        <div class="form-group">
+                            <label>Fan:</label>
+                            <input type="text" id="subject" placeholder="Fan nomi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ismi:</label>
+                            <input type="text" id="teacherName" placeholder="Ismi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Familiyasi:</label>
+                            <input type="text" id="teacherSurname" placeholder="Familiyasi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Otasining ismi:</label>
+                            <input type="text" id="teacherFather" placeholder="Otasining ismi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Login:</label>
+                            <input type="text" id="teacherLogin" placeholder="Login" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Parol:</label>
+                            <input type="password" id="teacherPassword" placeholder="Parol" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Qo'shish</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleAddTeacherForm()">Bekor
+                            qilish</button>
+                    </form>
+                </div>
+
+                <div id="teachersList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>F.I.O</th>
+                                <th>Fan</th>
+                                <th>Login</th>
+                                <th>Parol</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- O'quvchilar -->
+            <div id="students" class="content-section">
+                <div class="section-header">
+                    <h2>O'quvchilar Ro'yxati</h2>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="studentSearchInput" oninput="updateStudentsTable()" placeholder="Qidirish (Ism, Familiya)..." style="padding: 8px 12px; border-radius: 10px; border: 1px solid #ddd;">
+                        <select id="studentClassFilter" onchange="updateStudentsTable()" style="padding: 8px 12px; border-radius: 10px; border: 1px solid #ddd; cursor: pointer;">
+                            <option value="">Barcha sinflar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="studentsList" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>F.I.O</th>
+                                <th>Sinf</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sinflar -->
+            <div id="classes" class="content-section">
+                <div class="section-header">
+                    <h2>Sinflar Ro'yxati</h2>
+                </div>
+
+                <div id="classesGrid">
+                </div>
+
+                <div id="noClassesMessage" class="no-data-message">
+                    <p>Hozircha sinflar yo'q. Yangi sinf qo'shish uchun quyidagi formasini to'ldiring:</p>
+                </div>
+
+                <div class="form-container">
+                    <h3>Yangi Sinf Qo'shish</h3>
+                    <form id="classForm">
+                        <div class="form-group">
+                            <label>Sinf nomi:</label>
+                            <input type="text" id="className" placeholder="Masalan: 9-A, 10-B" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sinf Qo'shish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SINF SAHIFASI -->
+    <div id="classPage" class="screen">
+        <div class="main-content">
+            <!-- Sinf Ma'lumotlari -->
+            <div id="classOverview" class="content-section active">
+                <h2 id="classPageTitle">Sinf Paneli</h2>
+                <h3 id="classOverviewTitle">Sinf ma'lumotlari</h3>
+                <div class="class-actions">
+                    <button class="btn btn-success" id="btnAddStudent" onclick="toggleAddStudentForm()"
+                        style="display: none;">+ O'quvchi qo'shish</button>
+                    <button class="btn btn-info" id="btnAddTeacher" onclick="toggleAddTeacherToClassForm()"
+                        style="display: none;">+ O'qituvchi biriktirish</button>
+                    <button class="btn btn-secondary" onclick="goBackToDirector()">← Ortga qaytish</button>
+                </div>
+
+                <div id="addStudentForm" class="form-container hidden">
+                    <h3>O'quvchi Qo'shish</h3>
+                    <form id="studentForm">
+                        <div class="form-group">
+                            <label>Ismi:</label>
+                            <input type="text" id="studentName" placeholder="Ismi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Familiyasi:</label>
+                            <input type="text" id="studentSurname" placeholder="Familiyasi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Otasining ismi:</label>
+                            <input type="text" id="studentFather" placeholder="Otasining ismi" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Qo'shish</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleAddStudentForm()">Bekor
+                            qilish</button>
+                    </form>
+                </div>
+
+                <div id="addTeacherToClassForm" class="form-container hidden">
+                    <h3>O'qituvchi Biriktirish</h3>
+                    <form id="teacherToClassForm">
+                        <div class="form-group">
+                            <label>O'qituvchining fani:</label>
+                            <input type="text" id="classTeacherSubject" placeholder="Fan nomi" required>
+                        </div>
+                        <div class="form-group">
+                            <label>O'qituvchining login:</label>
+                            <input type="text" id="classTeacherLogin" placeholder="Login" required>
+                        </div>
+                        <div class="form-group">
+                            <label>O'qituvchining parol:</label>
+                            <input type="password" id="classTeacherPassword" placeholder="Parol" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Biriktirish</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleAddTeacherToClassForm()">Bekor
+                            qilish</button>
+                    </form>
+                </div>
+
+                <!-- O'quvchilar jadavali -->
+                <div class="table-container" style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50; font-weight: 700;">Sinfdagi O'quvchilar</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>O'quvchi</th>
+                                <th>Coinlar</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classStudentsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- O'qituvchilar jadavali -->
+                <div class="table-container" style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px; color: #2c3e50; font-weight: 700;">Sinfdagi O'qituvchilar</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>O'qituvchi</th>
+                                <th>Fan</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classTeachersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- O'QITUVCHI PANELI -->
+    <div id="teacherPanel" class="screen">
+        <div class="sidebar">
+            <h2 class="sidebar-title">O'qituvchi Paneli</h2>
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="showTeacherDashboard()">Bosh sahifa</button>
+                <button class="nav-btn" onclick="showTeacherClasses()">Sinflar</button>
+                <button class="nav-btn" onclick="logout()">Chiqish</button>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Teacher Dashboard -->
+            <div id="teacherDashboard" class="content-section active">
+                <h2 id="teacherGreeting">Xush kelibsiz, O'qituvchi!</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Sinflar</h3>
+                        <p id="teacherClassCount" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>O'quvchilar</h3>
+                        <p id="teacherStudentCount" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tayyorlangan</h3>
+                        <p id="teacherReadyCount" class="stat-number">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Classes -->
+            <div id="teacherClasses" class="content-section">
+                <div class="section-header">
+                    <h2>Mening Sinflarim</h2>
+                </div>
+
+                <div id="teacherNoClassesMessage" class="no-data-message" style="display: none;">
+                    Siz hali sinfga biriktirilmagansiz.
+                </div>
+
+                <div class="classes-grid" id="teacherClassesGrid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANELI -->
+    <div id="adminPanel" class="screen" style="display: none;">
+        <div class="sidebar">
+            <h2 class="sidebar-title">Bosh Admin Paneli</h2>
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="showAdminDashboard()">Bosh sahifa</button>
+                <button class="nav-btn" onclick="showAllClasses()">Barcha Sinflar</button>
+                <button class="nav-btn" onclick="showAllDirectors()">Direktorlar</button>
+                <button class="nav-btn" onclick="showAddDirector()">Direktor Qo'shish</button>
+                <button class="nav-btn" onclick="showAdminSchools()">Maktablar</button>
+                <button class="nav-btn" onclick="logout()">Chiqish</button>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="content-section active">
+                <h2>Admin Paneli - Xush kelibsiz!</h2>
+                <div class="admin-info">
+                    <p>Tizimga kirish: <strong>ToHa_012</strong> / <strong>tox1c___</strong></p>
+                </div>
+            </div>
+
+            <!-- Barcha Sinflar -->
+            <div id="allClassesSection" class="content-section">
+                <h2>Barcha Sinflar</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Sinf</th>
+                                <th>Maktab</th>
+                                <th>O'quvchilar soni</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allClassesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Direktorlar -->
+            <div id="allDirectorsSection" class="content-section">
+                <h2>Barcha Direktorlar</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Maktab</th>
+                                <th>Login</th>
+                                <th>Parol</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allDirectorsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Direktor Qo'shish -->
+            <div id="addDirectorSection" class="content-section">
+                <h2>Yangi Direktor Qo'shish</h2>
+                <form id="addDirectorForm" class="form-container">
+                    <div class="form-group">
+                        <label>Maktab nomi:</label>
+                        <input type="text" id="schoolName" placeholder="Maktab nomi" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Direktorning login:</label>
+                        <input type="text" id="directorLogin" placeholder="Login" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Direktorning parol:</label>
+                        <input type="password" id="directorPassword" placeholder="Parol" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Qo'shish</button>
+                </form>
+            </div>
+
+            <!-- Maktablar bo'yicha ma'lumot -->
+            <div id="adminSchoolsSection" class="content-section">
+                <h2>Maktablar</h2>
+                <div class="section-header">
+                    <label style="margin-right: 10px;">Maktab tanlang:</label>
+                    <select id="schoolSelect"
+                        style="padding: 10px; border-radius: 5px; border: 1px solid #ddd; font-size: 14px;"
+                        onchange="showSelectedSchoolInfo()">
+                        <option value="">-- Maktab tanlamasdan --</option>
+                    </select>
+                    <button id="btnDeleteSchool" class="btn btn-danger" style="margin-left:12px;padding:8px 12px;" onclick="deleteSelectedSchool()">Maktabni o'chirish</button>
+                </div>
+
+                <div id="schoolInfoContainer" style="display: none; margin-top: 30px;">
+                    <h3 id="selectedSchoolName" style="margin-bottom: 20px; color: #2c3e50; font-weight: 700;"></h3>
+
+                    <!-- Maktabning statistikasi -->
+                    <div class="stats-container" style="margin-bottom: 30px;">
+                        <div class="stat-card">
+                            <h3>Sinflar</h3>
+                            <p id="schoolClassCount" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>O'qituvchilar</h3>
+                            <p id="schoolTeacherCount" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>O'quvchilar</h3>
+                            <p id="schoolStudentCount" class="stat-number">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Maktabning o'quvchilari -->
+                    <div class="table-container">
+                        <h3 style="margin-bottom: 20px; color: #2c3e50; font-weight: 700;">Maktabning O'quvchilari</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>O'quvchi</th>
+                                    <th>Sinf</th>
+                                    <th>Coinlar</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schoolStudentsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 32 ta o'qituvchini avtomatik qo'shish uchun maxsus skript
+        window.addEventListener('load', function() {
+            // Agar bu o'qituvchilar oldin qo'shilmagan bo'lsa
+            if (!localStorage.getItem('teachers_auto_added')) {
+                const form = document.getElementById('teacherForm');
+                if (form) {
+                    for (let i = 1; i <= 32; i++) {
+                        const val = 'test' + i;
+                        document.getElementById('subject').value = 'Fan ' + i;
+                        document.getElementById('teacherName').value = val;
+                        document.getElementById('teacherSurname').value = val;
+                        document.getElementById('teacherFather').value = val;
+                        document.getElementById('teacherLogin').value = val;
+                        document.getElementById('teacherPassword').value = val;
+                        
+                        // Formani yuborish (submit) hodisasini simulyatsiya qilish
+                        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                    }
+                    // Qayta qo'shilmasligi uchun belgi qo'yish
+                    localStorage.setItem('teachers_auto_added', 'true');
+                    alert('32 ta o\'qituvchi (test1...test32) muvaffaqiyatli qo\'shildi!');
+                    window.location.reload(); // O'zgarishlarni ko'rish uchun sahifani yangilash
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+
+
+</body>
+
+</html>
